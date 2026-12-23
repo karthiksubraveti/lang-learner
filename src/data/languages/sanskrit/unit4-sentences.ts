@@ -203,6 +203,7 @@ export const unit4Sentences: Unit = {
           phonetic: 'ka-ha / kaa',
           meaning: 'Who? (masc. / fem.)',
           partOfSpeech: 'Question Word',
+          audioText: 'कः, का',
           example: {
             native: 'सः कः अस्ति?',
             transliteration: 'saḥ kaḥ asti?',

@@ -5,6 +5,7 @@ import {
   getAllTeachingItems,
   getLanguageById,
 } from '../../data/languages';
+import { SANSKRIT_AUDIO_MANIFEST } from '../../data/languages/sanskrit/audioManifest';
 
 describe('Curriculum integrity', () => {
   it('registers Sanskrit as active with 5 units and 12 lessons', () => {
@@ -53,6 +54,32 @@ describe('Curriculum integrity', () => {
           expect(tileCounts.get(word) ?? 0).toBeGreaterThanOrEqual(count);
         }
       }
+    }
+  });
+
+  it('has valid pre-generated .m4a audio clips for every Sanskrit item, example, dialogue, and quiz prompt', () => {
+    const sanskrit = getLanguageById('sanskrit');
+    const expectedTexts = new Set<string>();
+
+    for (const lesson of getAllLessons(sanskrit)) {
+      for (const item of lesson.items) {
+        expectedTexts.add((item.audioText ?? item.native).trim());
+        if (item.example) expectedTexts.add(item.example.native.trim());
+      }
+      for (const line of lesson.dialogue ?? []) {
+        expectedTexts.add(line.native.trim());
+      }
+      for (const q of lesson.quiz) {
+        if ('audioText' in q && q.audioText) {
+          expectedTexts.add(q.audioText.trim());
+        }
+      }
+    }
+
+    for (const text of expectedTexts) {
+      const relPath = SANSKRIT_AUDIO_MANIFEST[text];
+      expect(relPath, `Missing audio manifest entry for: ${text}`).toBeTruthy();
+      expect(relPath.startsWith('/audio/sa/') && relPath.endsWith('.m4a')).toBe(true);
     }
   });
 });
