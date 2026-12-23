@@ -1,0 +1,17 @@
+{
+  "name": "Vākya — Language Learner",
+  "short_name": "Vākya",
+  "description": "Mobile-first language learning app starting with Sanskrit.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#C85524",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
