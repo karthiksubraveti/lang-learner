@@ -4,8 +4,11 @@ import type { LanguagePack, UserProgress, UserSettings } from '../types/curricul
 import {
   createDefaultProgress,
   loadProgress,
+  recordBlitzScore,
   recordLessonCompletion,
+  recordMissedQuestions,
   recordPracticeXp,
+  recordUnitExam,
   saveProgress,
   toggleMasteredItem,
 } from '../utils/storage';
@@ -21,8 +24,19 @@ interface AppContextValue {
     score: number,
     totalQuestions: number,
     xpReward: number,
-    itemIds?: string[]
+    itemIds?: string[],
+    passThreshold?: number,
+    maxCombo?: number
   ) => void;
+  recordMissed: (missedIds: string[], masteredIds?: string[]) => void;
+  completeUnitExam: (
+    unitId: string,
+    score: number,
+    total: number,
+    xpReward: number,
+    passThreshold?: number
+  ) => void;
+  recordBlitz: (score: number, bestCombo: number, xpEarned: number) => void;
   addPracticeXp: (xpEarned: number) => void;
   toggleMastered: (itemId: string) => void;
   updateSettings: (partial: Partial<UserSettings>) => void;
@@ -55,10 +69,39 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       if (target.status !== 'active') return;
       setProgress((prev) => ({ ...prev, activeLanguageId: target.id }));
     },
-    completeLesson: (lessonId, score, totalQuestions, xpReward, itemIds = []) => {
+    completeLesson: (
+      lessonId,
+      score,
+      totalQuestions,
+      xpReward,
+      itemIds = [],
+      passThreshold = 0.6,
+      maxCombo = 0
+    ) => {
       setProgress((prev) =>
-        recordLessonCompletion(prev, lessonId, score, totalQuestions, xpReward, itemIds)
+        recordLessonCompletion(
+          prev,
+          lessonId,
+          score,
+          totalQuestions,
+          xpReward,
+          itemIds,
+          undefined,
+          passThreshold,
+          maxCombo
+        )
       );
+    },
+    recordMissed: (missedIds, masteredIds = []) => {
+      setProgress((prev) => recordMissedQuestions(prev, missedIds, masteredIds));
+    },
+    completeUnitExam: (unitId, score, total, xpReward, passThreshold = 0.75) => {
+      setProgress((prev) =>
+        recordUnitExam(prev, unitId, score, total, xpReward, undefined, passThreshold)
+      );
+    },
+    recordBlitz: (score, bestCombo, xpEarned) => {
+      setProgress((prev) => recordBlitzScore(prev, score, bestCombo, xpEarned));
     },
     addPracticeXp: (xpEarned) => {
       setProgress((prev) => recordPracticeXp(prev, xpEarned));

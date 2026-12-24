@@ -2,12 +2,22 @@ import React, { useMemo, useState } from 'react';
 import { Search, Star } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { getAllTeachingItems } from '../../data/languages';
+import type { DifficultyTier } from '../../types/curriculum';
 import { AudioButton } from '../common/AudioButton';
 
 export const Phrasebook: React.FC = () => {
   const { activeLanguage, progress, settings, toggleMastered } = useApp();
   const [query, setQuery] = useState('');
-  const [unitFilter, setUnitFilter] = useState<string>('all');
+  const [tierFilter, setTierFilter] = useState<DifficultyTier | 'all'>('all');
+  const [limit, setLimit] = useState(40);
+
+  const unitTierMap = useMemo(() => {
+    const map = new Map<string, DifficultyTier>();
+    for (const u of activeLanguage.units) {
+      map.set(u.id, u.tier);
+    }
+    return map;
+  }, [activeLanguage]);
 
   const items = useMemo(
     () => getAllTeachingItems(activeLanguage),
@@ -17,7 +27,9 @@ export const Phrasebook: React.FC = () => {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return items.filter((item) => {
-      if (unitFilter !== 'all' && item.unitId !== unitFilter) return false;
+      if (tierFilter !== 'all' && unitTierMap.get(item.unitId) !== tierFilter) {
+        return false;
+      }
       if (!q) return true;
       return (
         item.native.toLowerCase().includes(q) ||
@@ -26,14 +38,16 @@ export const Phrasebook: React.FC = () => {
         item.phonetic.toLowerCase().includes(q)
       );
     });
-  }, [items, query, unitFilter]);
+  }, [items, query, tierFilter, unitTierMap]);
+
+  const visible = filtered.slice(0, limit);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div>
         <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>Phrasebook</h1>
         <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--muted)' }}>
-          {items.length} words &amp; spoken sentences in {activeLanguage.name}.
+          {filtered.length} words &amp; spoken sentences in {activeLanguage.name}.
         </p>
       </div>
 
@@ -52,7 +66,10 @@ export const Phrasebook: React.FC = () => {
         <input
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setLimit(40);
+          }}
           placeholder="Search Sanskrit, IAST, or English..."
           style={{
             border: 'none',
@@ -66,29 +83,24 @@ export const Phrasebook: React.FC = () => {
       </div>
 
       <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2 }}>
-        <button
-          type="button"
-          className={`chip ${unitFilter === 'all' ? 'primary' : ''}`}
-          style={{ minHeight: 34, whiteSpace: 'nowrap' }}
-          onClick={() => setUnitFilter('all')}
-        >
-          All
-        </button>
-        {activeLanguage.units.map((u) => (
+        {(['all', 'beginner', 'intermediate', 'advanced'] as const).map((t) => (
           <button
-            key={u.id}
+            key={t}
             type="button"
-            className={`chip ${unitFilter === u.id ? 'primary' : ''}`}
-            style={{ minHeight: 34, whiteSpace: 'nowrap' }}
-            onClick={() => setUnitFilter(u.id)}
+            className={`chip ${tierFilter === t ? 'primary' : ''}`}
+            style={{ minHeight: 34, whiteSpace: 'nowrap', textTransform: 'capitalize' }}
+            onClick={() => {
+              setTierFilter(t);
+              setLimit(40);
+            }}
           >
-            Unit {u.order}
+            {t === 'all' ? 'All Tiers' : t}
           </button>
         ))}
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {filtered.map((item) => {
+        {visible.map((item) => {
           const mastered = progress.masteredItemIds.includes(item.id);
           return (
             <div
@@ -135,6 +147,16 @@ export const Phrasebook: React.FC = () => {
           );
         })}
       </div>
+
+      {filtered.length > visible.length && (
+        <button
+          type="button"
+          className="btn btn-secondary btn-full"
+          onClick={() => setLimit((l) => l + 40)}
+        >
+          Show More ({filtered.length - visible.length} remaining)
+        </button>
+      )}
     </div>
   );
 };

@@ -12,27 +12,34 @@ import { QuizRunner } from './components/quiz/QuizRunner';
 import { QuizSummary } from './components/quiz/QuizSummary';
 import { AppProvider, useApp } from './context/AppContext';
 import { getAllLessons } from './data/languages';
-import type { Lesson, QuizQuestion, TeachingItem } from './types/curriculum';
+import type { DifficultyTier, Lesson, QuizQuestion, TeachingItem } from './types/curriculum';
+import { getPassThreshold } from './utils/quiz';
 
 const AppShell: React.FC = () => {
-  const { activeLanguage, addPracticeXp } = useApp();
+  const { activeLanguage, addPracticeXp, completeUnitExam, recordBlitz, recordMissed } =
+    useApp();
   const [activeTab, setActiveTab] = useState<AppTab>('learn');
   const [languageModalOpen, setLanguageModalOpen] = useState(false);
 
-  const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
+  const [activeLesson, setActiveLesson] = useState<{
+    lesson: Lesson;
+    tier: DifficultyTier;
+  } | null>(null);
   const [practiceQuiz, setPracticeQuiz] = useState<{
     title: string;
     questions: QuizQuestion[];
     xp: number;
-    result?: { score: number; total: number; missed: QuizQuestion[] };
+    competitive?: boolean;
+    isBlitz?: boolean;
+    unitId?: string;
+    tier?: DifficultyTier;
+    result?: { score: number; total: number; missed: QuizQuestion[]; maxCombo: number };
   } | null>(null);
-  const [flashcardItems, setFlashcardItems] = useState<TeachingItem[] | null>(
-    null
-  );
+  const [flashcardItems, setFlashcardItems] = useState<TeachingItem[] | null>(null);
 
   const allLessons = getAllLessons(activeLanguage);
   const nextLessonForActive = activeLesson
-    ? allLessons[allLessons.findIndex((l) => l.id === activeLesson.id) + 1]
+    ? allLessons[allLessons.findIndex((l) => l.id === activeLesson.lesson.id) + 1]
     : undefined;
 
   return (
@@ -41,12 +48,32 @@ const AppShell: React.FC = () => {
 
       <main className="main-content">
         {activeTab === 'learn' && (
-          <LearnPath onStartLesson={(lesson) => setActiveLesson(lesson)} />
+          <LearnPath
+            onStartLesson={(lesson, tier) => setActiveLesson({ lesson, tier })}
+            onStartUnitExam={(unit) => {
+              if (!unit.checkpointQuiz?.length) return;
+              setPracticeQuiz({
+                title: `Unit ${unit.order} Mastery Exam`,
+                questions: unit.checkpointQuiz,
+                xp: 60,
+                competitive: true,
+                unitId: unit.id,
+                tier: unit.tier,
+              });
+            }}
+          />
         )}
         {activeTab === 'practice' && (
           <PracticeHub
-            onStartQuiz={(title, questions, xp) =>
-              setPracticeQuiz({ title, questions, xp })
+            onStartQuiz={(title, questions, xp, opts) =>
+              setPracticeQuiz({
+                title,
+                questions,
+                xp,
+                competitive: opts?.competitive,
+                isBlitz: opts?.isBlitz,
+                tier: opts?.tier,
+              })
             }
             onStartFlashcards={(items) => setFlashcardItems(items)}
           />
@@ -57,18 +84,18 @@ const AppShell: React.FC = () => {
 
       <BottomNav activeTab={activeTab} onSelectTab={setActiveTab} />
 
-      <LanguageModal
-        open={languageModalOpen}
-        onClose={() => setLanguageModalOpen(false)}
-      />
+      <LanguageModal open={languageModalOpen} onClose={() => setLanguageModalOpen(false)} />
 
       {activeLesson && (
         <LessonPlayer
-          key={activeLesson.id}
-          lesson={activeLesson}
+          key={activeLesson.lesson.id}
+          lesson={activeLesson.lesson}
+          tier={activeLesson.tier}
           nextLesson={nextLessonForActive}
           onClose={() => setActiveLesson(null)}
-          onStartNextLesson={(next) => setActiveLesson(next)}
+          onStartNextLesson={(next) =>
+            setActiveLesson({ lesson: next, tier: activeLesson.tier })
+          }
         />
       )}
 
@@ -76,12 +103,35 @@ const AppShell: React.FC = () => {
         <QuizRunner
           title={practiceQuiz.title}
           questions={practiceQuiz.questions}
+          tier={practiceQuiz.tier}
+          competitive={practiceQuiz.competitive}
           onClose={() => setPracticeQuiz(null)}
-          onComplete={(score, total, missed) => {
-            addPracticeXp(practiceQuiz.xp);
+          onComplete={(res) => {
+            recordMissed(
+              res.missed.map((m) => m.id),
+              res.answeredCorrectlyIds
+            );
+            if (practiceQuiz.unitId) {
+              completeUnitExam(
+                practiceQuiz.unitId,
+                res.score,
+                res.total,
+                practiceQuiz.xp,
+                getPassThreshold(practiceQuiz.tier)
+              );
+            } else if (practiceQuiz.isBlitz) {
+              recordBlitz(res.score, res.maxCombo, practiceQuiz.xp);
+            } else {
+              addPracticeXp(practiceQuiz.xp);
+            }
             setPracticeQuiz({
               ...practiceQuiz,
-              result: { score, total, missed },
+              result: {
+                score: res.score,
+                total: res.total,
+                missed: res.missed,
+                maxCombo: res.maxCombo,
+              },
             });
           }}
         />
@@ -93,11 +143,16 @@ const AppShell: React.FC = () => {
           total={practiceQuiz.result.total}
           xpEarned={practiceQuiz.xp}
           missedQuestions={practiceQuiz.result.missed}
+          maxCombo={practiceQuiz.result.maxCombo}
           onRetry={() =>
             setPracticeQuiz({
               title: practiceQuiz.title,
               questions: practiceQuiz.questions,
               xp: practiceQuiz.xp,
+              competitive: practiceQuiz.competitive,
+              isBlitz: practiceQuiz.isBlitz,
+              unitId: practiceQuiz.unitId,
+              tier: practiceQuiz.tier,
             })
           }
           onDone={() => setPracticeQuiz(null)}
@@ -105,10 +160,7 @@ const AppShell: React.FC = () => {
       )}
 
       {flashcardItems && (
-        <FlashcardDeck
-          items={flashcardItems}
-          onClose={() => setFlashcardItems(null)}
-        />
+        <FlashcardDeck items={flashcardItems} onClose={() => setFlashcardItems(null)} />
       )}
     </div>
   );

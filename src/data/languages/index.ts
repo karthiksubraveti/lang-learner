@@ -1,5 +1,6 @@
 import type { LanguagePack, Lesson, TeachingItem } from '../../types/curriculum';
 import { sanskritLanguagePack } from './sanskrit';
+import { EXTRA_SANSKRIT_PHRASES } from './sanskrit/phraseBank';
 
 export const LANGUAGES: LanguagePack[] = [
   sanskritLanguagePack,
@@ -71,7 +72,7 @@ export function getLessonById(
 export function getAllTeachingItems(
   language: LanguagePack
 ): (TeachingItem & { unitId: string; unitTitle: string; lessonId: string })[] {
-  return language.units.flatMap((unit) =>
+  const unitItems = language.units.flatMap((unit) =>
     unit.lessons.flatMap((lesson) =>
       lesson.items.map((item) => ({
         ...item,
@@ -81,4 +82,14 @@ export function getAllTeachingItems(
       }))
     )
   );
+  if (language.id === 'sanskrit') {
+    const extra = EXTRA_SANSKRIT_PHRASES.map((item) => ({
+      ...item,
+      unitId: 'sa-unit-10',
+      unitTitle: 'Phrase Bank',
+      lessonId: 'sa-phrase-bank',
+    }));
+    return [...unitItems, ...extra];
+  }
+  return unitItems;
 }

@@ -1,8 +1,13 @@
+export type DifficultyTier = 'beginner' | 'intermediate' | 'advanced';
+
 export type LevelStage =
   | 'Foundation'
   | 'Building Blocks'
   | 'Phrases'
-  | 'Speaking Sentences';
+  | 'Speaking Sentences'
+  | 'Grammar & Cases'
+  | 'Tenses & Moods'
+  | 'Fluency & Classical';
 
 export interface WordBreakdown {
   native: string;
@@ -58,6 +63,7 @@ export interface MultipleChoiceQuestion {
   promptNative?: string;
   promptTransliteration?: string;
   audioText?: string;
+  hideSublabels?: boolean;
   options: QuizOption[];
   correctOptionId: string;
   explanation: string;
@@ -71,6 +77,7 @@ export interface FillBlankQuestion {
   sentenceAfter: string;
   transliterationHint?: string;
   translation: string;
+  hideSublabels?: boolean;
   options: QuizOption[];
   correctOptionId: string;
   explanation: string;
@@ -90,10 +97,65 @@ export interface SentenceBuilderQuestion {
   audioText: string;
 }
 
+export interface AudioChoiceQuestion {
+  id: string;
+  type: 'audio-choice';
+  prompt: string;
+  audioText: string;
+  revealNative: string;
+  revealTransliteration: string;
+  options: QuizOption[];
+  correctOptionId: string;
+  explanation: string;
+}
+
+export interface AudioBuilderQuestion {
+  id: string;
+  type: 'audio-builder';
+  prompt: string;
+  audioText: string;
+  meaningHint?: string;
+  tiles: {
+    native: string;
+    transliteration: string;
+  }[];
+  correctOrder: string[];
+  explanation: string;
+}
+
+export interface ErrorCorrectionQuestion {
+  id: string;
+  type: 'error-correction';
+  prompt: string;
+  sentenceTokens: string[];
+  errorTokenIndex: number;
+  translation: string;
+  options: QuizOption[];
+  correctOptionId: string;
+  explanation: string;
+  audioText: string;
+}
+
+export interface TypeAnswerQuestion {
+  id: string;
+  type: 'type-answer';
+  prompt: string;
+  promptNative?: string;
+  audioText?: string;
+  placeholder: string;
+  acceptedAnswers: string[];
+  displayAnswer: string;
+  explanation: string;
+}
+
 export type QuizQuestion =
   | MultipleChoiceQuestion
   | FillBlankQuestion
-  | SentenceBuilderQuestion;
+  | SentenceBuilderQuestion
+  | AudioChoiceQuestion
+  | AudioBuilderQuestion
+  | ErrorCorrectionQuestion
+  | TypeAnswerQuestion;
 
 export interface Lesson {
   id: string;
@@ -112,12 +174,14 @@ export interface Lesson {
 export interface Unit {
   id: string;
   order: number;
+  tier: DifficultyTier;
   level: LevelStage;
   title: string;
   nativeTitle: string;
   subtitle: string;
   estimatedMinutes: number;
   lessons: Lesson[];
+  checkpointQuiz?: QuizQuestion[];
 }
 
 export interface LanguagePack {
@@ -147,6 +211,15 @@ export interface LessonProgress {
   lastCompletedAt: string;
 }
 
+export type QuizMedal = 'none' | 'bronze' | 'silver' | 'gold' | 'platinum';
+
+export interface UnitExamProgress {
+  passed: boolean;
+  bestScore: number;
+  total: number;
+  medal: QuizMedal;
+}
+
 export interface UserProgress {
   activeLanguageId: string;
   xp: number;
@@ -154,5 +227,9 @@ export interface UserProgress {
   lastActiveDate: string | null;
   lessons: Record<string, LessonProgress>;
   masteredItemIds: string[];
+  missedQuestionIds: string[];
+  unitExams: Record<string, UnitExamProgress>;
+  blitzHighScore: number;
+  bestCombo: number;
   settings: UserSettings;
 }

@@ -1,0 +1,112 @@
+import type { Unit } from '../../../types/curriculum';
+
+export const unit15ClassicalCapstone: Unit = {
+  id: 'sa-unit-15',
+  order: 15,
+  tier: 'advanced',
+  level: 'Fluency & Classical',
+  title: 'Subhāṣitāni & Classical Capstone',
+  nativeTitle: 'सुभाषितानि · Subhāṣitāni',
+  subtitle: 'Read timeless Sanskrit proverbs, stories, and express fluent opinions.',
+  estimatedMinutes: 18,
+  lessons: [
+    {
+      id: 'sa-15-1',
+      unitId: 'sa-unit-15',
+      order: 1,
+      title: 'Timeless Proverbs (सुभाषितानि)',
+      subtitle: 'Famous one-line Sanskrit wisdom',
+      goal: 'Understand सत्यमेव जयते and विद्या ददाति विनयम्.',
+      xpReward: 50,
+      items: [
+        { id: 'sa-15-1-satyameva', native: 'सत्यमेव जयते', transliteration: 'satyameva jayate', phonetic: 'sat-yam-e-va ja-ya-te', meaning: 'Truth alone triumphs' },
+        { id: 'sa-15-1-vidya', native: 'विद्या ददाति विनयम्', transliteration: 'vidyā dadāti vinayam', phonetic: 'vid-yaa da-daa-ti vi-na-yam', meaning: 'Knowledge gives humility' },
+        { id: 'sa-15-1-vasudhaiva', native: 'वसुधैव कुटुम्बकम्', transliteration: 'vasudhaiva kuṭumbakam', phonetic: 'va-su-dhai-va ku-tum-ba-kam', meaning: 'The whole world is one family' },
+      ],
+      quiz: [
+        {
+          id: 'sa-15-1-q1',
+          type: 'audio-choice',
+          prompt: 'Listen and choose the meaning:',
+          audioText: 'विद्या ददाति विनयम्',
+          revealNative: 'विद्या ददाति विनयम्',
+          revealTransliteration: 'vidyā dadāti vinayam',
+          options: [
+            { id: 'a', label: 'Truth alone triumphs' },
+            { id: 'b', label: 'Knowledge gives humility' },
+            { id: 'c', label: 'The world is one family' },
+            { id: 'd', label: 'Work is worship' },
+          ],
+          correctOptionId: 'b',
+          explanation: 'विद्या = knowledge, ददाति = gives, विनयम् = humility.',
+        },
+      ],
+    },
+    {
+      id: 'sa-15-2',
+      unitId: 'sa-unit-15',
+      order: 2,
+      title: 'Mini-Narrative Reading',
+      subtitle: 'Follow a short Sanskrit story',
+      goal: 'Comprehend connected past-tense narrative.',
+      xpReward: 50,
+      items: [
+        { id: 'sa-15-2-ekada', native: 'एकदा एकः सिंहः आसीत्', transliteration: 'ekadā ekaḥ siṃhaḥ āsīt', phonetic: 'e-ka-daa e-ka-ha sim-ha-ha aa-seet', meaning: 'Once upon a time there was a lion' },
+      ],
+      quiz: [
+        {
+          id: 'sa-15-2-q1',
+          type: 'type-answer',
+          prompt: 'Type the English meaning of "सत्यमेव जयते":',
+          promptNative: 'सत्यमेव जयते',
+          audioText: 'सत्यमेव जयते',
+          placeholder: 'e.g., Truth alone triumphs',
+          acceptedAnswers: ['truth alone triumphs', 'truth alone wins'],
+          displayAnswer: 'Truth alone triumphs',
+          explanation: 'सत्यमेव जयते = Truth alone triumphs.',
+        },
+      ],
+    },
+    {
+      id: 'sa-15-3',
+      unitId: 'sa-unit-15',
+      order: 3,
+      title: 'Fluent Opinions & Debate',
+      subtitle: 'Express your own viewpoint in Sanskrit',
+      goal: 'Use मम मते (in my opinion) and यद्यपि... तथापि (although... yet).',
+      xpReward: 50,
+      items: [
+        { id: 'sa-15-3-mate', native: 'मम मते संस्कृतम् सरला भाषा अस्ति', transliteration: 'mama mate saṃskṛtam saralā bhāṣā asti', phonetic: 'ma-ma ma-te sams-kri-tam sa-ra-laa bhaa-shaa as-ti', meaning: 'In my opinion, Sanskrit is an easy language' },
+      ],
+      quiz: [
+        {
+          id: 'sa-15-3-q1',
+          type: 'audio-choice',
+          prompt: 'Listen and choose the meaning:',
+          audioText: 'वसुधैव कुटुम्बकम्',
+          revealNative: 'वसुधैव कुटुम्बकम्',
+          revealTransliteration: 'vasudhaiva kuṭumbakam',
+          options: [
+            { id: 'a', label: 'The whole world is one family' },
+            { id: 'b', label: 'Knowledge gives humility' },
+            { id: 'c', label: 'Truth alone triumphs' },
+            { id: 'd', label: 'See you again' },
+          ],
+          correctOptionId: 'a',
+          explanation: 'वसुधा + एव = वसुधैव (the whole earth), कुटुम्बकम् = one family.',
+        },
+      ],
+    },
+  ],
+  checkpointQuiz: [
+    {
+      id: 'sa-u15-cp-1',
+      type: 'type-answer',
+      prompt: 'Type the Sanskrit proverb for "Truth alone triumphs":',
+      placeholder: 'e.g., satyameva jayate',
+      acceptedAnswers: ['satyameva jayate'],
+      displayAnswer: 'satyameva jayate (सत्यमेव जयते)',
+      explanation: 'सत्यमेव जयते = Truth alone triumphs.',
+    },
+  ],
+};

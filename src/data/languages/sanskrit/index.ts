@@ -4,6 +4,16 @@ import { unit2Identity } from './unit2-identity';
 import { unit3Verbs } from './unit3-verbs';
 import { unit4Sentences } from './unit4-sentences';
 import { unit5Speaking } from './unit5-speaking';
+import { unit6Cases } from './unit6-cases';
+import { unit7Past } from './unit7-past';
+import { unit8FutureCommands } from './unit8-future-commands';
+import { unit9Connectors } from './unit9-connectors';
+import { unit10RealWorld } from './unit10-real-world';
+import { unit11DualAgreement } from './unit11-dual-agreement';
+import { unit12MoodsPassive } from './unit12-moods-passive';
+import { unit13Sandhi } from './unit13-sandhi';
+import { unit14SamasaClauses } from './unit14-samasa-clauses';
+import { unit15ClassicalCapstone } from './unit15-classical-capstone';
 
 export const sanskritLanguagePack: LanguagePack = {
   id: 'sanskrit',
@@ -13,7 +23,23 @@ export const sanskritLanguagePack: LanguagePack = {
   direction: 'ltr',
   ttsLangs: ['sa-IN', 'hi-IN', 'hi'],
   accentColor: '#C85524',
-  tagline: 'From Devanagari sounds to speaking real conversational sentences.',
+  tagline: 'Beginner to Advanced: from Devanagari sounds to classical fluency.',
   status: 'active',
-  units: [unit1Basics, unit2Identity, unit3Verbs, unit4Sentences, unit5Speaking],
+  units: [
+    unit1Basics,
+    unit2Identity,
+    unit3Verbs,
+    unit4Sentences,
+    unit5Speaking,
+    unit6Cases,
+    unit7Past,
+    unit8FutureCommands,
+    unit9Connectors,
+    unit10RealWorld,
+    unit11DualAgreement,
+    unit12MoodsPassive,
+    unit13Sandhi,
+    unit14SamasaClauses,
+    unit15ClassicalCapstone,
+  ],
 };

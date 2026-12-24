@@ -1,0 +1,116 @@
+import type { Unit } from '../../../types/curriculum';
+
+export const unit13Sandhi: Unit = {
+  id: 'sa-unit-13',
+  order: 13,
+  tier: 'advanced',
+  level: 'Fluency & Classical',
+  title: 'Sandhi — Sound Blending',
+  nativeTitle: 'सन्धिः · Sandhiḥ',
+  subtitle: 'Understand and split Vowel, Visarga, and Consonant Sandhi.',
+  estimatedMinutes: 18,
+  lessons: [
+    {
+      id: 'sa-13-1',
+      unitId: 'sa-unit-13',
+      order: 1,
+      title: 'Vowel Sandhi (स्वरसन्धिः)',
+      subtitle: 'Dīrgha, Guṇa, and Yaṇ sound blending',
+      goal: 'Combine and split vowel junctions like विद्या + आलयः = विद्यालयः.',
+      xpReward: 45,
+      items: [
+        { id: 'sa-13-1-vidyalaya', native: 'विद्यालयः', transliteration: 'vidyālayaḥ', phonetic: 'vid-yaa-la-ya-ha', meaning: 'School (विद्या + आलयः)' },
+        { id: 'sa-13-1-ganeshah', native: 'गणेशः', transliteration: 'gaṇeśaḥ', phonetic: 'ga-ne-sha-ha', meaning: 'Gaṇeśa (गण + ईशः)' },
+        { id: 'sa-13-1-ityadi', native: 'इत्यादि', transliteration: 'ityādi', phonetic: 'it-yaa-di', meaning: 'Et cetera (इति + आदि)' },
+      ],
+      quiz: [
+        {
+          id: 'sa-13-1-q1',
+          type: 'multiple-choice',
+          prompt: 'What is the Sandhi split of गणेशः?',
+          promptNative: 'गणेशः',
+          audioText: 'गणेशः',
+          options: [
+            { id: 'a', label: 'गण + ईशः' },
+            { id: 'b', label: 'गण + अशः' },
+            { id: 'c', label: 'गणा + शः' },
+            { id: 'd', label: 'गणे + शः' },
+          ],
+          correctOptionId: 'a',
+          explanation: 'अ + ई = ए (Guṇa Sandhi): गण + ईशः = गणेशः.',
+        },
+      ],
+    },
+    {
+      id: 'sa-13-2',
+      unitId: 'sa-unit-13',
+      order: 2,
+      title: 'Visarga Sandhi (विसर्गसन्धिः)',
+      subtitle: 'How ः transforms into ओ, र्, or स्',
+      goal: 'Recognize पुनः + मिलामः = पुनर्मिलामः and नमः + ते = नमस्ते.',
+      xpReward: 45,
+      items: [
+        { id: 'sa-13-2-namaste', native: 'नमस्ते', transliteration: 'namaste', phonetic: 'na-mas-tay', meaning: 'नमः + ते' },
+        { id: 'sa-13-2-manoharah', native: 'मनोहरः', transliteration: 'manoharaḥ', phonetic: 'ma-no-ha-ra-ha', meaning: 'Charming (मनः + हरः)' },
+      ],
+      quiz: [
+        {
+          id: 'sa-13-2-q1',
+          type: 'type-answer',
+          prompt: 'Type the combined Sandhi word for नमः + ते:',
+          placeholder: 'e.g., namaste',
+          acceptedAnswers: ['namaste'],
+          displayAnswer: 'namaste (नमस्ते)',
+          explanation: 'नमः + ते → नमस्ते.',
+        },
+      ],
+    },
+    {
+      id: 'sa-13-3',
+      unitId: 'sa-unit-13',
+      order: 3,
+      title: 'Consonant Sandhi (व्यञ्जनसन्धिः)',
+      subtitle: 'Voicing and nasal assimilation',
+      goal: 'Understand जगत् + ईशः = जगदीशः.',
+      xpReward: 45,
+      items: [
+        { id: 'sa-13-3-jagadishah', native: 'जगदीशः', transliteration: 'jagadīśaḥ', phonetic: 'ja-ga-dee-sha-ha', meaning: 'Lord of the world (जगत् + ईशः)' },
+      ],
+      quiz: [
+        {
+          id: 'sa-13-3-q1',
+          type: 'audio-choice',
+          prompt: 'Listen and choose the meaning of जगदीशः:',
+          audioText: 'जगदीशः',
+          revealNative: 'जगदीशः',
+          revealTransliteration: 'jagadīśaḥ',
+          options: [
+            { id: 'a', label: 'Lord of the world' },
+            { id: 'b', label: 'Teacher of the school' },
+            { id: 'c', label: 'Friend of the village' },
+            { id: 'd', label: 'Water of the forest' },
+          ],
+          correctOptionId: 'a',
+          explanation: 'जगत् (world) + ईशः (lord) = जगदीशः.',
+        },
+      ],
+    },
+  ],
+  checkpointQuiz: [
+    {
+      id: 'sa-u13-cp-1',
+      type: 'multiple-choice',
+      prompt: 'Split इत्यादि (ityādi):',
+      promptNative: 'इत्यादि',
+      audioText: 'इत्यादि',
+      options: [
+        { id: 'a', label: 'इति + आदि' },
+        { id: 'b', label: 'इत + यादि' },
+        { id: 'c', label: 'इत्य + दि' },
+        { id: 'd', label: 'इ + त्यादि' },
+      ],
+      correctOptionId: 'a',
+      explanation: 'इ + आ = या (Yaṇ Sandhi): इति + आदि = इत्यादि.',
+    },
+  ],
+};

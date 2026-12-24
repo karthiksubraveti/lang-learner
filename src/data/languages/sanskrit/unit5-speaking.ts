@@ -3,6 +3,7 @@ import type { Unit } from '../../../types/curriculum';
 export const unit5Speaking: Unit = {
   id: 'sa-unit-5',
   order: 5,
+  tier: 'beginner',
   level: 'Speaking Sentences',
   title: 'Speaking Real Sentences',
   nativeTitle: 'संभाषणम् · Saṃbhāṣaṇam',
@@ -310,6 +311,33 @@ export const unit5Speaking: Unit = {
           explanation: 'कुशली (kuśalī) means "well / doing fine".',
         },
       ],
+    },
+  ],
+  checkpointQuiz: [
+    {
+      id: 'sa-u5-cp-1',
+      type: 'audio-choice',
+      prompt: 'Listen and choose the matching translation:',
+      audioText: 'अहम् अधुना गृहम् गच्छामि',
+      revealNative: 'अहम् अधुना गृहम् गच्छामि',
+      revealTransliteration: 'aham adhunā gṛham gacchāmi',
+      options: [
+        { id: 'a', label: 'I am going to school today' },
+        { id: 'b', label: 'I am going home now' },
+        { id: 'c', label: 'I am not going home' },
+        { id: 'd', label: 'I need water now' },
+      ],
+      correctOptionId: 'b',
+      explanation: 'अधुना = now, गृहम् = home, गच्छामि = I go.',
+    },
+    {
+      id: 'sa-u5-cp-2',
+      type: 'type-answer',
+      prompt: 'Type the Sanskrit word for "See you again!":',
+      placeholder: 'e.g., punarmilamah',
+      acceptedAnswers: ['punarmilamah', 'punarmilāmaḥ'],
+      displayAnswer: 'punarmilāmaḥ (पुनर्मिलामः)',
+      explanation: 'पुनर्मिलामः (punarmilāmaḥ) = See you again!',
     },
   ],
 };

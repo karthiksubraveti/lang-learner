@@ -1,12 +1,14 @@
 import React from 'react';
-import { Award, RotateCcw, Sparkles } from 'lucide-react';
+import { Award, Flame, RotateCcw, Sparkles } from 'lucide-react';
 import type { Lesson, QuizQuestion } from '../../types/curriculum';
+import { computeQuizMedal } from '../../utils/storage';
 
 interface QuizSummaryProps {
   score: number;
   total: number;
   xpEarned: number;
   missedQuestions: QuizQuestion[];
+  maxCombo?: number;
   nextLesson?: Lesson;
   onRetry: () => void;
   onNextLesson?: (lesson: Lesson) => void;
@@ -18,18 +20,22 @@ export const QuizSummary: React.FC<QuizSummaryProps> = ({
   total,
   xpEarned,
   missedQuestions,
+  maxCombo = 0,
   nextLesson,
   onRetry,
   onNextLesson,
   onDone,
 }) => {
   const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+  const medal = computeQuizMedal(pct);
   const praise =
-    pct >= 80
-      ? 'उत्तमम्! (Uttamam — Excellent!)'
+    pct >= 90
+      ? 'अत्युत्तमम्! (Outstanding!)'
+      : pct >= 75
+      ? 'उत्तमम्! (Well done!)'
       : pct >= 60
-      ? 'साधु! (Sādhu — Well done!)'
-      : 'प्रयत्नः उत्तमः! (Great effort!)';
+      ? 'साधु! (Good effort!)'
+      : 'पुनः प्रयतताम्! (Keep practicing!)';
 
   return (
     <div className="overlay-screen">
@@ -51,27 +57,52 @@ export const QuizSummary: React.FC<QuizSummaryProps> = ({
             <Award size={32} />
           </div>
 
+          {medal !== 'none' && (
+            <span className="chip primary" style={{ marginBottom: 8, textTransform: 'uppercase' }}>
+              {medal} Medal
+            </span>
+          )}
+
           <h2 className="devanagari" style={{ margin: '0 0 6px', fontSize: 22 }}>
             {praise}
           </h2>
-          <p style={{ margin: '0 0 18px', fontSize: 14, color: 'var(--muted)' }}>
+          <p style={{ margin: '0 0 14px', fontSize: 14, color: 'var(--muted)' }}>
             You scored <strong>{score}</strong> out of <strong>{total}</strong> ({pct}%)
           </p>
 
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              padding: '8px 16px',
-              borderRadius: 999,
-              background: 'var(--gold-soft)',
-              color: '#9A6307',
-              fontWeight: 800,
-              fontSize: 15,
-            }}
-          >
-            <Sparkles size={16} /> +{xpEarned} XP Earned
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '8px 14px',
+                borderRadius: 999,
+                background: 'var(--gold-soft)',
+                color: '#9A6307',
+                fontWeight: 800,
+                fontSize: 14,
+              }}
+            >
+              <Sparkles size={15} /> +{xpEarned} XP
+            </div>
+            {maxCombo >= 2 && (
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '8px 14px',
+                  borderRadius: 999,
+                  background: 'var(--primary-soft)',
+                  color: 'var(--primary-dark)',
+                  fontWeight: 800,
+                  fontSize: 14,
+                }}
+              >
+                <Flame size={15} /> {maxCombo}x Best Combo
+              </div>
+            )}
           </div>
         </div>
 
@@ -92,9 +123,7 @@ export const QuizSummary: React.FC<QuizSummaryProps> = ({
                   }}
                 >
                   <div style={{ fontWeight: 700 }}>{q.prompt}</div>
-                  <div style={{ color: 'var(--muted)', marginTop: 2 }}>
-                    {q.explanation}
-                  </div>
+                  <div style={{ color: 'var(--muted)', marginTop: 2 }}>{q.explanation}</div>
                 </div>
               ))}
             </div>
@@ -102,10 +131,7 @@ export const QuizSummary: React.FC<QuizSummaryProps> = ({
         )}
       </div>
 
-      <div
-        className="overlay-footer"
-        style={{ display: 'flex', flexDirection: 'column', gap: 8 }}
-      >
+      <div className="overlay-footer" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {nextLesson && onNextLesson && (
           <button
             type="button"
@@ -116,20 +142,10 @@ export const QuizSummary: React.FC<QuizSummaryProps> = ({
           </button>
         )}
         <div style={{ display: 'flex', gap: 8 }}>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            style={{ flex: 1 }}
-            onClick={onRetry}
-          >
+          <button type="button" className="btn btn-secondary" style={{ flex: 1 }} onClick={onRetry}>
             <RotateCcw size={16} /> Retry
           </button>
-          <button
-            type="button"
-            className="btn btn-teal"
-            style={{ flex: 1 }}
-            onClick={onDone}
-          >
+          <button type="button" className="btn btn-teal" style={{ flex: 1 }} onClick={onDone}>
             Done
           </button>
         </div>

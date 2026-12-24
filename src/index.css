@@ -502,3 +502,93 @@ button {
 .switch.on::after {
   transform: translateX(20px);
 }
+
+/* Tier Tabs */
+.tier-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--surface-soft);
+  padding: 5px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.tier-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tier-tab.active {
+  background: var(--surface);
+  color: var(--primary-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Competitive HUD Pills */
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.hud-pill.hearts {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.hud-pill.timer {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.hud-pill.timer.urgent {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.hud-pill.combo {
+  background: var(--gold-soft);
+  color: #9A6307;
+}
+
+.audio-prompt-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.type-answer-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border);
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  outline: none;
+}
+
+.type-answer-input:focus {
+  border-color: var(--primary);
+}
+
+.word-tile.correct-ring {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
