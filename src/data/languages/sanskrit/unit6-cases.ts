@@ -2,7 +2,7 @@ import type { Unit } from '../../../types/curriculum';
 
 export const unit6Cases: Unit = {
   id: 'sa-unit-6',
-  order: 6,
+  order: 7,
   tier: 'intermediate',
   level: 'Grammar & Cases',
   title: 'The 7 Cases in Action',

@@ -2,7 +2,7 @@ import type { Unit } from '../../../types/curriculum';
 
 export const unit9Connectors: Unit = {
   id: 'sa-unit-9',
-  order: 9,
+  order: 10,
   tier: 'intermediate',
   level: 'Phrases',
   title: 'Gerunds, Infinitives & Connectors',

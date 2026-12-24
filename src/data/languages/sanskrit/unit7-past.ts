@@ -2,7 +2,7 @@ import type { Unit } from '../../../types/curriculum';
 
 export const unit7Past: Unit = {
   id: 'sa-unit-7',
-  order: 7,
+  order: 8,
   tier: 'intermediate',
   level: 'Tenses & Moods',
   title: 'Talking About the Past',

@@ -2,7 +2,7 @@ import type { Unit } from '../../../types/curriculum';
 
 export const unit11DualAgreement: Unit = {
   id: 'sa-unit-11',
-  order: 11,
+  order: 13,
   tier: 'advanced',
   level: 'Fluency & Classical',
   title: 'Dual Number & Full Pronouns',

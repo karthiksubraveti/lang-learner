@@ -2,7 +2,7 @@ import type { Unit } from '../../../types/curriculum';
 
 export const unit15ClassicalCapstone: Unit = {
   id: 'sa-unit-15',
-  order: 15,
+  order: 17,
   tier: 'advanced',
   level: 'Fluency & Classical',
   title: 'Subhāṣitāni & Classical Capstone',

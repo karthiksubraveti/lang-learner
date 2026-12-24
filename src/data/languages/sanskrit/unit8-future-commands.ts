@@ -2,7 +2,7 @@ import type { Unit } from '../../../types/curriculum';
 
 export const unit8FutureCommands: Unit = {
   id: 'sa-unit-8',
-  order: 8,
+  order: 9,
   tier: 'intermediate',
   level: 'Tenses & Moods',
   title: 'Future Tense & Polite Commands',

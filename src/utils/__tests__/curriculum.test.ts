@@ -8,16 +8,16 @@ import {
 import { SANSKRIT_AUDIO_MANIFEST } from '../../data/languages/sanskrit/audioManifest';
 
 describe('Curriculum integrity', () => {
-  it('registers Sanskrit as active with 3 tiers, 15 units, 42 lessons, and 15 checkpoints', () => {
+  it('registers Sanskrit as active with 3 tiers, 18 units, 51 lessons, and 18 checkpoints', () => {
     const sanskrit = getLanguageById('sanskrit');
     expect(sanskrit.status).toBe('active');
-    expect(sanskrit.units.length).toBe(15);
-    expect(getAllLessons(sanskrit).length).toBe(42);
-    expect(sanskrit.units.filter((u) => (u.checkpointQuiz?.length ?? 0) > 0).length).toBe(15);
+    expect(sanskrit.units.length).toBe(18);
+    expect(getAllLessons(sanskrit).length).toBe(51);
+    expect(sanskrit.units.filter((u) => (u.checkpointQuiz?.length ?? 0) > 0).length).toBe(18);
 
-    expect(sanskrit.units.filter((u) => u.tier === 'beginner').length).toBe(5);
-    expect(sanskrit.units.filter((u) => u.tier === 'intermediate').length).toBe(5);
-    expect(sanskrit.units.filter((u) => u.tier === 'advanced').length).toBe(5);
+    expect(sanskrit.units.filter((u) => u.tier === 'beginner').length).toBe(6);
+    expect(sanskrit.units.filter((u) => u.tier === 'intermediate').length).toBe(6);
+    expect(sanskrit.units.filter((u) => u.tier === 'advanced').length).toBe(6);
 
     expect(LANGUAGES.some((l) => l.status === 'coming-soon')).toBe(true);
   });
@@ -83,7 +83,7 @@ describe('Curriculum integrity', () => {
 
   it('has valid pre-generated .m4a audio clips on disk for every Sanskrit item, example, dialogue, and quiz prompt', () => {
     const sanskrit = getLanguageById('sanskrit');
-    expect(Object.keys(SANSKRIT_AUDIO_MANIFEST).length).toBeGreaterThanOrEqual(900);
+    expect(Object.keys(SANSKRIT_AUDIO_MANIFEST).length).toBeGreaterThanOrEqual(1000);
 
     const expectedTexts = new Set<string>();
 

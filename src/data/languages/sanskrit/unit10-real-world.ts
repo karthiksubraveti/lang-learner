@@ -2,7 +2,7 @@ import type { Unit } from '../../../types/curriculum';
 
 export const unit10RealWorld: Unit = {
   id: 'sa-unit-10',
-  order: 10,
+  order: 11,
   tier: 'intermediate',
   level: 'Speaking Sentences',
   title: 'Real-World Conversations',

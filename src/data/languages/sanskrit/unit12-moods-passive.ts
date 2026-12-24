@@ -2,7 +2,7 @@ import type { Unit } from '../../../types/curriculum';
 
 export const unit12MoodsPassive: Unit = {
   id: 'sa-unit-12',
-  order: 12,
+  order: 14,
   tier: 'advanced',
   level: 'Fluency & Classical',
   title: 'Potential Mood, Passive & Causative',

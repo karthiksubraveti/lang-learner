@@ -2,7 +2,7 @@ import type { Unit } from '../../../types/curriculum';
 
 export const unit13Sandhi: Unit = {
   id: 'sa-unit-13',
-  order: 13,
+  order: 15,
   tier: 'advanced',
   level: 'Fluency & Classical',
   title: 'Sandhi — Sound Blending',

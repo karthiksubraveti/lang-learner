@@ -2,7 +2,7 @@ import type { Unit } from '../../../types/curriculum';
 
 export const unit14SamasaClauses: Unit = {
   id: 'sa-unit-14',
-  order: 14,
+  order: 16,
   tier: 'advanced',
   level: 'Fluency & Classical',
   title: 'Compounds & Complex Clauses',
