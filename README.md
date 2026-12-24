@@ -42,3 +42,6 @@ Import the GitHub repo in [vercel.com](https://vercel.com) (framework preset: **
 
 ### 3. GitHub Pages
 Run `npm run build` and deploy the `dist/` folder via GitHub Actions or `gh-pages`.
+
+## Credits
+Sanskrit audio generated with [AI4Bharat Indic Parler-TTS](https://huggingface.co/ai4bharat/indic-parler-tts) (Apache 2.0).
