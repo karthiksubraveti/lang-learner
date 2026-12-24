@@ -28,6 +28,12 @@ describe('Quiz & Progress utilities', () => {
 
     expect(checkQuizAnswer(q, ['न', 'अहम्', 'न', 'गच्छामि'])).toBe(true);
     expect(checkQuizAnswer(q, ['अहम्', 'न', 'गच्छामि'])).toBe(false);
+
+    // Simulate QuizRunner's single shuffle + index mapping
+    const shuffled = [q.tiles[2], q.tiles[1], q.tiles[0], q.tiles[3]];
+    const pickedIndices = [1, 2, 3, 0];
+    const mappedAnswer = pickedIndices.map((i) => shuffled[i].native);
+    expect(checkQuizAnswer(q, mappedAnswer)).toBe(true);
   });
 
   it('builds quick quiz and sentence drills for new and returning learners', () => {

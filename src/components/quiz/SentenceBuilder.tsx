@@ -1,8 +1,7 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { RotateCcw } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { SentenceBuilderQuestion } from '../../types/curriculum';
-import { shuffleArray } from '../../utils/quiz';
 
 interface SentenceBuilderProps {
   question: SentenceBuilderQuestion;
@@ -18,12 +17,6 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
   disabled = false,
 }) => {
   const { settings } = useApp();
-
-  const shuffledTiles = useMemo(
-    () => shuffleArray(question.tiles),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [question.id]
-  );
 
   const handleAddTile = (tileIdx: number) => {
     if (disabled || selectedIndices.includes(tileIdx)) return;
@@ -83,7 +76,7 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
             </span>
           ) : (
             selectedIndices.map((tileIdx, posIdx) => {
-              const tile = shuffledTiles[tileIdx];
+              const tile = question.tiles[tileIdx];
               if (!tile) return null;
               return (
                 <button
@@ -109,7 +102,7 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
-        {shuffledTiles.map((tile, tileIdx) => {
+        {question.tiles.map((tile, tileIdx) => {
           const isUsed = selectedIndices.includes(tileIdx);
           return (
             <button
