@@ -1,6 +1,6 @@
 import { SANSKRIT_AUDIO_MANIFEST } from '../data/languages/sanskrit/audioManifest';
 
-let sharedAudio: HTMLAudioElement | null = null;
+let activeAudio: HTMLAudioElement | null = null;
 let cachedVoices: SpeechSynthesisVoice[] = [];
 
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -55,14 +55,27 @@ export interface SpeakOptions {
 }
 
 export function stopSpeaking(): void {
-  if (sharedAudio) {
-    sharedAudio.pause();
-    sharedAudio.currentTime = 0;
+  if (activeAudio) {
+    const prev = activeAudio;
+    activeAudio = null;
+    prev.onloadedmetadata = null;
+    prev.onplaying = null;
+    prev.onended = null;
+    prev.onerror = null;
+    try {
+      prev.pause();
+    } catch {
+      // Ignore pause errors on unready audio elements
+    }
   }
   if (hasWebSpeech()) {
-    const synth = window.speechSynthesis;
-    if (synth.speaking || synth.pending) {
-      synth.cancel();
+    try {
+      const synth = window.speechSynthesis;
+      if (synth.speaking || synth.pending) {
+        synth.cancel();
+      }
+    } catch {
+      // Ignore Web Speech cancel errors
     }
   }
 }
@@ -127,19 +140,21 @@ export function speakText(
   const audioUrl = SANSKRIT_AUDIO_MANIFEST[trimmed];
   if (audioUrl && typeof Audio !== 'undefined') {
     try {
-      if (!sharedAudio) {
-        sharedAudio = new Audio();
-        sharedAudio.setAttribute('playsinline', 'true');
-      }
-
       const rate = options.slow ? 0.72 : 1.0;
-      const audio = sharedAudio;
-      audio.src = audioUrl;
+      const audio = new Audio(audioUrl);
+      audio.setAttribute?.('playsinline', 'true');
+      audio.preload = 'auto';
+      audio.volume = 1.0;
+      audio.muted = false;
       audio.defaultPlaybackRate = rate;
       audio.playbackRate = rate;
 
       const applyRate = () => {
-        audio.playbackRate = rate;
+        try {
+          audio.playbackRate = rate;
+        } catch {
+          // Ignore playbackRate errors
+        }
       };
 
       audio.onloadedmetadata = applyRate;
@@ -147,19 +162,26 @@ export function speakText(
         applyRate();
         options.onStart?.();
       };
-      audio.onended = () => options.onEnd?.();
+      audio.onended = () => {
+        if (activeAudio === audio) activeAudio = null;
+        options.onEnd?.();
+      };
       audio.onerror = () => {
+        if (activeAudio === audio) activeAudio = null;
         speakWithWebSpeech(trimmed, ttsLangs, options);
       };
 
+      activeAudio = audio;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
+          if (activeAudio === audio) activeAudio = null;
           speakWithWebSpeech(trimmed, ttsLangs, options);
         });
       }
       return true;
     } catch {
+      activeAudio = null;
       return speakWithWebSpeech(trimmed, ttsLangs, options);
     }
   }
